@@ -36,8 +36,7 @@ sudo easy_install pip
 ```bash
 sudo pip install ansible
 ```
-这里安装比较简单，如果是其它的系统可以参考官方文档  
- <a style='text-decoration:underline' href='http://docs.ansible.com/ansible/intro_installation.html'>Installation</a>
+这里安装比较简单，如果是其它的系统可以参考官方文档  <a style='text-decoration:underline' href='http://docs.ansible.com/ansible/intro_installation.html'>Installation</a>
 
 ## 编写 Playbook
 
