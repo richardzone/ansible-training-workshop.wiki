@@ -136,7 +136,7 @@ Playbook 是 Ansible 的自动化脚本。DigitalOcean 有一篇非常好的[使
 
 最后把以上文件保存为 `apache.yml`。
 
-## 使用 Playbook 配置 Apache 服务器（一山）
+## 使用 Playbook 配置 Apache 服务器
 
 在 Terminal 运行：
 ```
