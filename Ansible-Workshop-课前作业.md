@@ -23,7 +23,7 @@ vagrant init ubuntu/trusty64
 vagrant up
 ```
 
-如果没有报错, 那么恭喜你, 本次作业的Vagrant环境和虚拟机,都配置完成. 大家可以单独输入`vagrant`熟悉下Vagrant的一些基本命令.
+如果没有报错, 那么恭喜你, 本次作业的Vagrant环境和虚拟机,都配置完成. 大家可以单独输入`vagrant`命令熟悉下Vagrant的一些基本命令.
 
 ## Ansible CLI 安装（明兴）
 
