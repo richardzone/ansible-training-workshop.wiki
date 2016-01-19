@@ -62,24 +62,25 @@ sudo pip install ansible
 ```
 这里安装比较简单，如果是其它的系统可以参考官方文档：[Installation](http://docs.ansible.com/ansible/intro_installation.html)
 
-下面我们可以用ansible命令检查一下
-首先编辑ansible默认Inventory(受控资源列表)
-```bash
-sudo mkdir /etc/ansible
-sudo vim /etc/ansible/hosts
+下面我们可以检查 Ansible 是否可以顺利通过 SSH 控制我们的 Vagrant 虚拟机。
+
+首先创建 `inventory` 文件指定受控的主机列表和连接所用的登录信息，目前我们只有一台受控主机：
+
+```
+[apache]
+192.168.33.10 ansible_user=vagrant ansible_ssh_pass=vagrant
 ```
 
 然后运行命令：
 ```bash
-ansible -m ping -u vagrant --ask-pass 192.168.33.10
+ansible -m ping -i inventory all
 ```
 
-
-
+看到 `SUCCESS` 字样说明 Ansible 可以顺利连接受控主机。
 
 ## 编写 Playbook
 
-Playbook 是 Ansible 的自动化脚本。DigitalOcean 有一篇非常好的[使用 Ansible 自动化部署 Apache 服务器](https://www.digitalocean.com/community/tutorials/how-to-configure-apache-using-ansible-on-ubuntu-14-04)的教程，强烈推荐完整阅读。
+Playbook 是 Ansible 的自动化脚本。DigitalOcean 有一篇非常好的[使用 Ansible 自动化部署 Apache 服务器](https://www.digitalocean.com/community/tutorials/how-to-configure-apache-using-ansible-on-ubuntu-14-04)的教程。
 
 什么？你说太长不看？
 以下是教程里面最终完成的 Ansible Playbook，我们帮你添加了一些中文注释（任何疑问请参看英文原版文档和 Ansible 官方文档）：
@@ -156,18 +157,11 @@ Playbook 是 Ansible 的自动化脚本。DigitalOcean 有一篇非常好的[使
 
 ## 使用 Playbook 配置 Apache 服务器
 
-别先急着运行程序，你需要一份inventory指定待部署的虚拟主机, 下面是一份配置文件, 在`apache.yml`所在目录存为`inventory`。
-
-```ini
-[apache]
-192.168.33.10 ansible_user=vagrant ansible_ssh_pass=vagrant
-```
-
-然后在 Terminal 运行：
+运行：
 ```
 ansible-playbook apache.yml -i inventory
 ```
 
-最后，如果 Playbook 执行成功，则浏览器打开 http://192.168.33.10/ 会显示出 `Greetings!` 字样。
+如果 Playbook 执行成功，则浏览器打开 http://192.168.33.10/ 会显示出 `Greetings!` 字样。
 
 Note： vagrant创建的主机默认用户名和密码均为`vagrant`
