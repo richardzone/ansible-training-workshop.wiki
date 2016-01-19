@@ -4,7 +4,7 @@ Ansible需要一套主机集群作为部署对象, 在这里我们选择使用Va
 
 ###  软件准备
 
-- Vagrant: 非常简单,在http://www.vagrantup.com/downloads下载对应平台的安装包, 双击安装即可.
+- Vagrant: 非常简单,在<http://www.vagrantup.com/downloads>下载对应平台的安装包, 双击安装即可.
 - Provider: Vagrant需要一个虚拟化软件作为Provider, Vagrant默认支持VirtualBox, 我们也推荐使用VirtualBox作为作业环境,可以在https://www.virtualbox.org/wiki/Downloads下载
 
 ### 预配置Vagrant
@@ -36,8 +36,7 @@ sudo easy_install pip
 ```bash
 sudo pip install ansible
 ```
-这里安装比较简单，如果是其它的系统可以参考官方文档  <a style='text-decoration:underline' href='http://docs.ansible.com/ansible/intro_installation.html'>Installation</a>
-
+这里安装比较简单，如果是其它的系统可以参考官方文档：[Installation](http://docs.ansible.com/ansible/intro_installation.html)
 ## 编写 Playbook
 
 Playbook 是 Ansible 的自动化脚本。DigitalOcean 有一篇非常好的[使用 Ansible 自动化部署 Apache 服务器](https://www.digitalocean.com/community/tutorials/how-to-configure-apache-using-ansible-on-ubuntu-14-04)的教程，强烈推荐完整阅读。
