@@ -119,6 +119,11 @@ Playbook 是 Ansible 的自动化脚本。DigitalOcean 有一篇非常好的[使
     - name: create virtual host file
       template: src=virtualhost.conf dest=/etc/apache2/sites-available/{{ domain }}.conf       # 创建网站配置
 
+    - name: disable apache default site
+      command: a2dissite 000-default.conf
+      notify:
+        - restart apache2
+
     - name: a2ensite {{ domain }}
       command: a2ensite {{ domain }}            # 调用 Apache 服务器自带的 a2ensite 命令启用上面的网站
       args:
