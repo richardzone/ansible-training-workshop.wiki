@@ -27,6 +27,68 @@ vagrant up
 
 ## Ansible CLI 安装（明兴）
 
-## 编写 Playbook（梓懿）
+## 编写 Playbook
+
+Playbook 是 Ansible 的自动化脚本。DigitalOcean 有一篇非常好的[使用 Ansible 自动化部署 Apache 服务器](https://www.digitalocean.com/community/tutorials/how-to-configure-apache-using-ansible-on-ubuntu-14-04)的教程，强烈推荐完整阅读。
+
+什么？你说太长不看？
+以下是教程里面最终完成的 Ansible Playbook，我们帮你添加了一些中文注释（任何疑问请参看英文原版文档和 Ansible 官方文档）：
+```
+---
+# Ansible 的语法是 YAML，注释以 "#" 开头
+- hosts: apache                     # 指定脚本操作的是哪个服务器群组，这里群组是 Apache
+  sudo: yes                         # Playbook 中的命令需要以 root 权限执行
+
+  vars:
+    http_port: 80
+    domain: example.com
+
+  tasks:                            # Playbook 的最小执行单元是一个 Task
+
+    - name: install packages
+      apt: name={{ item }} update_cache=yes state=latest    # apt 是 Ansible 内置的一个 module，功能是调用系统的 apt 包管理器
+      with_items:                   # 这是 Ansible 中循环的语法，with_items 下面的两个值会被依次代入上面的命令中
+        - apache2
+        - git
+
+    - name: enabled mod_rewrite
+      apache2_module: name=rewrite state=present
+      notify:
+        - restart apache2
+
+    - name: apache2 listen on port {{ http_port }}
+      lineinfile: dest=/etc/apache2/ports.conf regexp="^Listen " line="Listen {{ http_port }}" state=present
+      notify:
+        - restart apache2
+
+    - name: apache2 virtualhost on port {{ http_port }}
+      lineinfile: dest=/etc/apache2/sites-available/000-default.conf regexp="^<VirtualHost \*:" line="<VirtualHost *:{{ http_port }}>"
+      notify:
+        - restart apache2
+
+    - name: create virtual host file
+      template: src=virtualhost.conf dest=/etc/apache2/sites-available/{{ domain }}.conf       # 创建网站配置
+
+    - name: a2ensite {{ domain }}
+      command: a2ensite {{ domain }}            # 调用 Apache 服务器自带的 a2ensite 命令启用上面的网站
+      args:
+        creates: /etc/apache2/sites-enabled/{{ domain }}.conf
+      notify:
+        - restart apache2
+
+    - name: clone basic html template
+      git: repo=https://github.com/do-community/ansible-apache-tutorial.git dest=/var/www/example.com update=no      # 调用 git 克隆一个示例网站
+
+  handlers:
+    - name: restart apache2
+      service: name=apache2 state=restarted
+```
+
+最后把以上文件保存为 `apache.yml`。
 
 ## 使用 Playbook 配置 Apache 服务器（一山）
+
+在 Terminal 运行：
+```
+ansible-playbook apache.yml -i 192.168.33.10 --ask-pass
+```
