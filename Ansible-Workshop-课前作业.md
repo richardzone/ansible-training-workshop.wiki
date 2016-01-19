@@ -40,6 +40,22 @@ sudo easy_install pip
 sudo pip install ansible
 ```
 这里安装比较简单，如果是其它的系统可以参考官方文档：[Installation](http://docs.ansible.com/ansible/intro_installation.html)
+
+下面我们可以用ansible命令检查一下
+首先编辑ansible默认Inventory(受控资源列表)
+```bash
+sudo mkdir /etc/ansible
+sudo vim /etc/ansible/hosts
+```
+
+然后运行命令：
+```bash
+ansible -m ping virtualBox
+```
+
+
+
+
 ## 编写 Playbook
 
 Playbook 是 Ansible 的自动化脚本。DigitalOcean 有一篇非常好的[使用 Ansible 自动化部署 Apache 服务器](https://www.digitalocean.com/community/tutorials/how-to-configure-apache-using-ansible-on-ubuntu-14-04)的教程，强烈推荐完整阅读。
