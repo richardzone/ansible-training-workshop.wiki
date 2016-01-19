@@ -9,6 +9,8 @@ Ansible需要一套主机集群作为部署对象, 在这里我们选择使用Va
 - Vagrant: 非常简单,在<http://www.vagrantup.com/downloads>下载对应平台的安装包, 双击安装即可.
 - Provider: Vagrant需要一个虚拟化软件作为Provider, Vagrant默认支持VirtualBox, 我们也推荐使用VirtualBox作为作业环境,可以在<https://www.virtualbox.org/wiki/Downloads>下载
 
+note： 如果网络环境不好，可以在<http://pan.baidu.com/s/1kUnHr2B>下载所需的软件。
+
 ### 预配置Vagrant
 
 我们需要一个Vagrant配置文件来启动虚拟机, 这里我们使用最新版的Ubuntu作为目标系统环境, 需要运行下列命令来初始化一个配置文件.由于种种网络原因，我们推荐使用我们预先下载的vbox镜像。
