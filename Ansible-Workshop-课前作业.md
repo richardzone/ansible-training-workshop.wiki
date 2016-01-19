@@ -50,7 +50,7 @@ sudo vim /etc/ansible/hosts
 
 然后运行命令：
 ```bash
-ansible -m ping virtualBox
+ansible -m ping -u vagrant --ask-pass 192.168.33.10
 ```
 
 
