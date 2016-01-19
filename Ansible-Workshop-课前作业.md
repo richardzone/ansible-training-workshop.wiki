@@ -136,6 +136,19 @@ Playbook 是 Ansible 的自动化脚本。DigitalOcean 有一篇非常好的[使
 
 最后把以上文件保存为 `apache.yml`。
 
+上面的 Playbook 用到了 `virtualhost.conf` 文件作为 Apache 服务器的配置，所以需要创建该文件，内容如下：
+
+```
+<VirtualHost *:{{ http_port }}>
+    ServerAdmin webmaster@{{ domain }}
+    ServerName {{ domain }}
+    ServerAlias www.{{ domain }}
+    DocumentRoot /var/www/{{ domain }}
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+```
+
 ## 使用 Playbook 配置 Apache 服务器
 
 别先急着运行程序，你需要一份inventory指定待部署的虚拟主机, 下面是一份配置文件, 在`apache.yml`所在目录存为`inventory`。
