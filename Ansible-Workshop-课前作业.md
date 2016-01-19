@@ -27,6 +27,17 @@ vagrant up
 
 ## Ansible CLI 安装（明兴）
 
+在Mac下，首先我们需要安装pip
+```bash
+sudo easy_install pip
+```
+然后我们使用pip安装ansible
+
+```bash
+sudo pip install ansible
+```
+这里安装比较简单，如果是其它的系统可以参考官方文档<a href='http://docs.ansible.com/ansible/intro_installation.html'>Installation</a>
+
 ## 编写 Playbook
 
 Playbook 是 Ansible 的自动化脚本。DigitalOcean 有一篇非常好的[使用 Ansible 自动化部署 Apache 服务器](https://www.digitalocean.com/community/tutorials/how-to-configure-apache-using-ansible-on-ubuntu-14-04)的教程，强烈推荐完整阅读。
