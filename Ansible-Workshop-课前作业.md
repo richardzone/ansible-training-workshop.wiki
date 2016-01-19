@@ -1,5 +1,7 @@
 ## Vagrant环境准备
 
+如果你的机器已经配置好Vagrant，并运行了最新的Ubuntu系统环境，请跳过此步骤。
+
 Ansible需要一套主机集群作为部署对象, 在这里我们选择使用Vagrant启动一些虚拟机作为待配置的目标机器. 这里介绍如何准备一套合适的Vagrant环境.
 
 ###  软件准备
@@ -9,9 +11,10 @@ Ansible需要一套主机集群作为部署对象, 在这里我们选择使用Va
 
 ### 预配置Vagrant
 
-我们需要一个Vagrant配置文件来启动虚拟机, 这里我们使用最新版的Ubuntu作为目标系统环境, 需要运行下列命令来初始化一个配置文件.
+我们需要一个Vagrant配置文件来启动虚拟机, 这里我们使用最新版的Ubuntu作为目标系统环境, 需要运行下列命令来初始化一个配置文件.由于种种网络原因，我们推荐使用我们预先下载的vbox镜像。
 
 ```bash
+vagrant boxes add ubuntu/trusty64 [下载的vbox文件路径]
 vagrant init ubuntu/trusty64
 ```
 
