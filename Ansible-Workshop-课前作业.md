@@ -138,7 +138,16 @@ Playbook 是 Ansible 的自动化脚本。DigitalOcean 有一篇非常好的[使
 
 ## 使用 Playbook 配置 Apache 服务器
 
-在 Terminal 运行：
+别先急着运行程序，你需要一份inventory指定待部署的虚拟主机, 下面是一份配置文件, 在`apache.yml`所在目录存为`inventory`。
+
+```ini
+[apache]
+192.168.33.10
 ```
-ansible-playbook apache.yml -i 192.168.33.10 --ask-pass
+
+然后在 Terminal 运行：
 ```
+ansible-playbook apache.yml -i inventory -u vagrant --ask-pass
+```
+
+Note： vagrant创建的主机默认用户名和密码均为`vagrant`
