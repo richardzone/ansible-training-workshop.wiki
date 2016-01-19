@@ -160,12 +160,14 @@ Playbook 是 Ansible 的自动化脚本。DigitalOcean 有一篇非常好的[使
 
 ```ini
 [apache]
-192.168.33.10
+192.168.33.10 ansible_user=vagrant ansible_ssh_pass=vagrant
 ```
 
 然后在 Terminal 运行：
 ```
-ansible-playbook apache.yml -i inventory -u vagrant --ask-pass
+ansible-playbook apache.yml -i inventory
 ```
+
+最后，如果 Playbook 执行成功，则浏览器打开 http://192.168.33.10/ 会显示出 `Greetings!` 字样。
 
 Note： vagrant创建的主机默认用户名和密码均为`vagrant`
