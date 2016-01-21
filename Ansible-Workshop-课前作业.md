@@ -6,7 +6,7 @@
 
 ## 验收标准
 
-假设你的 Playbook 文件名是 `apache.yml`，那么运行如下命令应该可以安装 Apache 在你的服务器上：
+假设你写的 Playbook 文件名是 `apache.yml`，那么运行如下命令：
 ```
 ansible-playbook apache.yml -i inventory
 ```
