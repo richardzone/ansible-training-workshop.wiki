@@ -6,7 +6,7 @@
 
 ## 验收标准
 
-假设你写的 Playbook 文件名是 `apache.yml`，那么运行如下命令：
+假设你写的 Playbook 文件名是 `apache.yml`，inventory 文件名是 `inventory`，那么运行如下命令：
 ```
 ansible-playbook apache.yml -i inventory
 ```
@@ -16,6 +16,7 @@ ansible-playbook apache.yml -i inventory
 
 - 你可以用 Vagrant 启动一台虚拟机作为服务器，以供你的 Ansible 脚本自动化安装 Apache 软件包。Vagrant 安装方法[参见这里](https://github.com/richardzone/ansible-training-workshop/wiki/Vagrant%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87)
 - Ansible CLI 的安装方法[参见这里](https://github.com/richardzone/ansible-training-workshop/wiki/Ansible-%E5%AE%89%E8%A3%85)
+- Inventory 文件写法[参见这里](https://github.com/richardzone/ansible-training-workshop/wiki/Ansible-Inventory-%E6%96%87%E4%BB%B6%E5%86%99%E6%B3%95)
 - Ansible Playbook 写法可以参见：
   1. [Ansible 官网文档](http://docs.ansible.com/ansible/playbooks_intro.html)
   2. [DigitalOcean 网站上一篇不错的教程](https://www.digitalocean.com/community/tutorials/how-to-create-ansible-playbooks-to-automate-system-configuration-on-ubuntu)
