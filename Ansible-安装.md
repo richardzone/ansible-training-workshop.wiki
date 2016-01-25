@@ -16,7 +16,7 @@ sudo pip install ansible
 
 ```
 [apache]
-192.168.33.10 ansible_ssh_user=vagrant ansible_
+192.168.33.10 ansible_ssh_user=vagrant
 ```
 
 然后运行命令：
