@@ -16,12 +16,12 @@ sudo pip install ansible
 
 ```
 [apache]
-192.168.33.10 ansible_ssh_user=vagrant
+192.168.33.10 ansible_ssh_user=vagrant ansible_
 ```
 
 然后运行命令：
 ```bash
-ansible -m ping -i inventory all
+ansible -m ping -i inventory all --ask-pass
 ```
 
 看到 `SUCCESS` 字样说明 Ansible 可以顺利连接受控主机。
