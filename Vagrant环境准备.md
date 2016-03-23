@@ -13,7 +13,7 @@ Note： 如果网络环境不好，可以在<http://pan.baidu.com/s/1kUnHr2B>下
 
 ### 预配置Vagrant
 
-我们需要一个Vagrant配置文件来启动虚拟机, 这里我们使用最新版的Ubuntu作为目标系统环境, 需要运行下列命令来初始化一个配置文件.由于种种网络原因，我们推荐使用我们预先下载的存储在[云盘](http://pan.baidu.com/s/1kUnHr2B#path=%252Fansible-training-source)的virtualbox.box文件。
+我们需要一个Vagrant配置文件来启动虚拟机, 这里我们使用最新版的Ubuntu作为目标系统环境, 需要运行下列命令来初始化一个配置文件.由于种种网络原因，我们推荐使用我们预先下载的存储在[云盘](http://pan.baidu.com/s/1jGXTmom)的virtualbox.box文件。
 
 ```bash
 vagrant boxes add ubuntu/trusty64 [下载的vbox文件路径]  # 网络环境好忽略此步
